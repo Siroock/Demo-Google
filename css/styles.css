@@ -1,0 +1,333 @@
+/* =========================================================
+   Interfaz estática de Google - Hoja de estilos
+   Tipos de selectores utilizados (ver comentarios):
+   universal, elemento, clase, id, agrupación, descendiente,
+   hijo directo, hermano adyacente, hermano general, atributo,
+   pseudo-clases y pseudo-elementos.
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {                                   /* Pseudo-clase :root */
+    --azul: #4285f4;
+    --rojo: #ea4335;
+    --amarillo: #fbbc05;
+    --verde: #34a853;
+    --texto: #202124;
+    --texto-suave: #70757a;
+    --gris-fondo: #f2f2f2;
+    --gris-borde: #dadce0;
+    --fuente: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Selector universal ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- Selectores de elemento ---------- */
+html,
+body {                                    /* Agrupación */
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--fuente);
+    color: var(--texto);
+    background-color: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Clase utilitaria accesible ---------- */
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+#encabezado {                             /* Selector de id */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 16px;
+    height: 60px;
+    font-size: 13px;
+}
+
+.encabezado ul {                          /* Descendiente */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.encabezado a:hover {                     /* Pseudo-clase :hover */
+    text-decoration: underline;
+}
+
+.nav-izquierda li + li {                  /* Hermano adyacente */
+    margin-left: 0;
+}
+
+.nav-derecha > ul {                       /* Hijo directo */
+    gap: 12px;
+}
+
+.boton-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    fill: #5f6368;
+}
+
+.boton-icono:hover {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+/* Foto de perfil */
+.perfil figure {
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.perfil:hover figure {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+.perfil img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+main#principal {                          /* Elemento + id */
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding-top: 120px;
+}
+
+.buscador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 584px;
+    padding: 0 20px;
+}
+
+/* Logo con letras de colores */
+.logo {
+    font-size: 92px;
+    font-weight: normal;
+    letter-spacing: -4px;
+    margin-bottom: 26px;
+    user-select: none;
+}
+
+.logo span:nth-child(1),
+.logo span:nth-child(4) { color: var(--azul); }      /* :nth-child */
+.logo span:nth-child(2),
+.logo span:nth-child(6) { color: var(--rojo); }
+.logo span:nth-child(3) { color: var(--amarillo); }
+.logo span:nth-child(5) { color: var(--verde); }
+
+/* Formulario de búsqueda */
+.formulario-busqueda {
+    width: 100%;
+}
+
+.caja-busqueda {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    padding: 0 8px 0 14px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 24px;
+    transition: box-shadow 0.2s;
+}
+
+.caja-busqueda:hover,
+.caja-busqueda:focus-within {             /* Pseudo-clase :focus-within */
+    border-color: transparent;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+
+.icono-lupa {
+    fill: #9aa0a6;
+    margin-right: 13px;
+    flex-shrink: 0;
+}
+
+input[type="search"] {                    /* Selector de atributo */
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--texto);
+    background: transparent;
+}
+
+input[type="search"]::placeholder {       /* Pseudo-elemento */
+    color: var(--texto-suave);
+}
+
+.caja-busqueda .boton-icono {
+    flex-shrink: 0;
+}
+
+/* Botones */
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 29px;
+}
+
+.botones > button {                       /* Hijo directo */
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    color: #3c4043;
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+}
+
+.botones > button:hover {
+    border-color: var(--gris-borde);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    color: var(--texto);
+}
+
+.botones > button:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 1px;
+}
+
+/* Idiomas */
+.idiomas {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #4d5156;
+}
+
+.idiomas a[lang] {                        /* Atributo de presencia */
+    color: #1a0dab;
+    margin: 0 3px;
+}
+
+.idiomas a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer.pie {                              /* Elemento + clase */
+    background-color: var(--gris-fondo);
+    font-size: 15px;
+    color: var(--texto-suave);
+}
+
+.pais {
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+.pie-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.pie-enlaces ul {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pie-enlaces a {
+    display: inline-block;
+    padding: 15px;
+}
+
+.pie-enlaces a:hover {
+    text-decoration: underline;
+}
+
+/* Hermano general: separa la primera nav de la segunda */
+.pie-enlaces nav ~ nav {
+    margin-left: auto;
+}
+
+/* Pseudo-elemento ::selection */
+::selection {
+    background-color: #c2dbff;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+    main#principal {
+        padding-top: 60px;
+    }
+
+    .logo {
+        font-size: 64px;
+    }
+
+    .botones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pie-enlaces {
+        justify-content: center;
+    }
+
+    .pie-enlaces ul {
+        justify-content: center;
+    }
+
+    .pie-enlaces nav ~ nav {
+        margin-left: 0;
+    }
+}
